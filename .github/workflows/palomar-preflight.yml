@@ -1,0 +1,17 @@
+name: Palomar full mechanical preflight
+'on':
+  push:
+    branches: [palomar-preflight]
+permissions:
+  contents: read
+jobs:
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@371b10270cd842146ac1d535cfa756092da526ff
+    with:
+      repository: 'hoonseokyoon/prime-coverings'
+      commit: '169633a04d66f84de6bec4fbcf1285be6b6850ad'
+      pipeline_commit: '371b10270cd842146ac1d535cfa756092da526ff'
+      request_id: 'preflight001'
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
