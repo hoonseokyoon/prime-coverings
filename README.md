@@ -8,31 +8,48 @@ Lean proofs of Theorems 1.1 and 1.2 of the [paper, version 1.0](https://doi.org/
 
 ## What the two results say
 
-Write $Y(x)$ for the greatest length of an interval covered by choosing one residue class for each prime $p\leq \lfloor x\rfloor$. By translation the interval may start at 1. For $n>0$, let $j(n)$ be the least length such that every interval of that many consecutive integers contains an integer coprime to $n$. Set $h(k)=\sup_{\omega(n)\leq k}j(n)$ over positive $n$. The number $\omega(n)$ counts **distinct** prime factors. Their sizes are unrestricted.
+### Theorem 1.1 — How long can a complete cover be?
 
-**Theorem 1.1** · `AllLogPowers.logarithmic_powers`
+For each prime p ≤ ⌊x⌋, choose one residue class modulo p. Let **Y(x)** be the greatest length of an interval of consecutive integers that these classes can cover completely. Translating the interval and the chosen classes together lets us start at 1.
 
-For every fixed real $A>0$,
+For a positive integer n, let **j(n)** be the least length such that every interval of that length contains an integer coprime to n. Let **h(k)** be the supremum of j(n) over all positive n with at most k **distinct** prime factors, of any size.
 
-$$
-Y(x)\ll_A \frac{x^2}{(\log x)^A},\qquad
-h(k)\ll_A \frac{k^2}{(\log k)^A}.
-$$
+For every fixed real A > 0 and all sufficiently large x and k,
 
-The two big-O bounds allow separate constants and starting points depending on $A$. The first variable tends to infinity over the reals and the second over the natural numbers. The code uses `u + i` with integer $u$ and $0\le i<m$ to cover signed intervals, including those crossing zero.
+- **Y(x) ≤ C₁ · x² / (log x)<sup>A</sup>**
+- **h(k) ≤ C₂ · k² / (log k)<sup>A</sup>**
 
-**Theorem 1.2** · `AllLogPowers.many_survivors`
+The constants C₁ and C₂ and the two thresholds may depend on A. For example, we can choose A = 100 and then let x and k grow. The theorem gives no uniform bound when A grows with x or k.
 
-Let $L=\log z$, $w=L/(\log L)^2$, $B=L/\log w$, $V_0=\prod_{p\leq w}(1-1/p)$ and $N=\lfloor z^2/L^A\rfloor$, with the product over primes. There exists **one absolute** $c>0$ such that, for every fixed real $A\geq2$, all sufficiently large real $z$ and every assignment $f$ of residues,
+[Lean statement](Challenge.lean) · `AllLogPowers.logarithmic_powers`
 
-$$
-\left|\{1\leq n\leq N:\ n\not\equiv f(p)\pmod p\ \text{for all primes }p\leq z\}\right|
-\ \geq\ c\,\frac{N V_0}{B^2}.
-$$
+### Theorem 1.2 — How many integers escape every chosen class?
 
-The threshold for $z$ can depend on $A$ and is uniform in $f$. The proof gives $c=313e^\gamma/10000$ in [`PrimeCover.survivors_bound`](Upstream/Main.lean). It proves a direct bound for every covered length and produces an actual uniform Jacobsthal length for all sufficiently large $k$. [`PrimeCover.Paper`](PrimeCover/Paper.lean) proves boundedness where the extrema are used and relates the uniform and individual definitions. This rules out an accidental bound from Lean’s default values for empty infima or unbounded suprema.
+Fix a real A ≥ 2. For each prime p ≤ z, choose a residue f(p) modulo p. Let **S** be the set of integers from 1 through N that avoid every chosen class. Even the choice that covers the most integers must leave many survivors.
 
-These results leave $Y(x)\ll x^{2-\varepsilon}$ for fixed $\varepsilon>0$ and $Y(x)\le x^{1+o(1)}$ open. The exponent cannot be varied with the argument on the strength of these quantifiers. The comparisons cover the two conclusions. Sections 9 and 10 of the paper and questions of priority lie outside their scope.
+> **Number of survivors in S ≥ c · N · V₀ / B²**
+
+**One absolute constant c > 0 works for every A.** For each fixed A, the bound holds for all sufficiently large real z and every assignment f. The threshold for z may depend on A and is independent of f.
+
+The quantities in the bound are
+
+- L = log z
+- N = ⌊z² / L<sup>A</sup>⌋
+- w = L / (log L)²
+- B = L / log w
+- V₀ = the product of (1 − 1/p) over all primes p ≤ w.
+
+The proof gives c = 313 · e<sup>γ</sup> / 10000, where γ is the Euler–Mascheroni constant. See [`PrimeCover.survivors_bound`](Upstream/Main.lean).
+
+[Lean statement](Challenge.lean) · `AllLogPowers.many_survivors`
+
+### How the results fit together
+
+A single survivor rules out a complete cover of the interval. The quantitative lower bound also leaves room to handle prime factors larger than z when proving the bound for h(k). Each such prime can cover at most ⌊N / z⌋ + 1 positions in the interval.
+
+The proof bounds every covered length directly and gives a uniform Jacobsthal length for all sufficiently large k. It treats intervals starting at any integer, including intervals crossing zero. [`PrimeCover.Paper`](PrimeCover/Paper.lean) establishes boundedness where needed and relates the uniform and individual definitions, ruling out accidental bounds from Lean’s default values for empty infima or unbounded suprema.
+
+A bound of the form Y(x) ≤ C · x<sup>2 − ε</sup> for some fixed ε > 0 remains open, as does the stronger goal Y(x) ≤ x<sup>1 + o(1)</sup>. The formal comparison covers the two theorem statements. Sections 9 and 10 of the paper and questions of priority lie outside its scope.
 
 ## Reproduce the checks
 
@@ -64,7 +81,7 @@ LEAN
 The [proof map](PROOF-MAP.md) follows the two lengths through the argument. The longer length determines the sieve tree. Counting at the shorter length requires control of whole families of progressions. Pinned sampling, rational alignment and early stopping give this control for each fixed exponent. The formal proof uses a per-prime slope bound, two-bin pruning and a moving window for stopping.
 
 * [OpenAI’s Jacobsthal development](https://github.com/openai/math/tree/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/lean/OAI/NumberTheory/Jacobsthal) supplies the tree, reference limit and many analytic estimates.
-* [Rahil Banthia](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000091&version=1) proved the earlier exponents $2+1/8$ and $1/8$. The present proof uses his numerical margin for the reference sum. The interval conventions go back to the Formal Conjectures project via his challenge.
+* [Rahil Banthia](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000091&version=1) proved the earlier logarithmic exponents 2 + 1/8 for Y(x) and 1/8 for h(k). The present proof uses his numerical margin for the reference sum. The interval conventions go back to the Formal Conjectures project via his challenge.
 * The [Zenodo companion](https://zenodo.org/records/25373124/files/prime-coverings-lean.zip) contains Yoon’s Lean 4.34.1 proof for all fixed powers. Its SHA-256 is `fbbe2361ab95b961657385ce52ef98f7f9936634aea684e0850a104c5b3bae46`. The current repository includes the 97 `PrimeCover` and 37 `Upstream` modules needed by the proof. They use public imports and exposed sections. The path enumerator in `PrimeCover.Envelope` is public so that the definition of `family` can refer to it. `Upstream.Margin` uses the namespaced `JacobsthalLogGain.ReferenceEighth`.
 * Five files in `JacobsthalLogGain/` and 762 in `deps/` are byte-for-byte copies from [Banthia’s registered revision](https://github.com/anotb/erdos-687-palomar/tree/448df91424da4b0908348bfaa4b92a6275d7cfb0). The five numerical modules there are from his v0.2.0 port. Their proof bodies agree with the v0.2.1 input in the Zenodo companion after removing module headers, imports, SPDX lines, axiom printouts and blank lines. The [manifest](deps/provenance.json) records both source and port hashes for the external libraries. See [dependency notes](deps/README.md) for the patches.
 * [Lean v4.35.0-rc2](lean-toolchain) and [Mathlib 065356127](https://github.com/leanprover-community/mathlib4/tree/065356127b1dc0016f66b7283ce0ce2c4055aa55) match the registered port. [Lake’s manifest](lake-manifest.json) fixes every Git dependency. The sole local dependency is the included `deps/` package. No external proof checkout or generated grouping is necessary.
