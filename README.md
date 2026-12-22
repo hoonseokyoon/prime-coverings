@@ -1,10 +1,21 @@
-# Arbitrary logarithmic savings for prime coverings and Jacobsthal’s function
+# Erdős Problem #687 — Arbitrary logarithmic savings for prime coverings and Jacobsthal’s function
 
-[![Palomar registered v1](https://data.palomar-registry.org/badges/PALOMAR-2026-12-19-000207.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000207) [![DOI 10.5281/zenodo.25373124](https://zenodo.org/badge/DOI/10.5281/zenodo.25373124.svg)](https://doi.org/10.5281/zenodo.25373124) [![Lean 4.35.0-rc2](https://img.shields.io/badge/Lean-4.35.0--rc2-4B6F9C)](https://github.com/leanprover/lean4/releases/tag/v4.35.0-rc2) [![Apache License 2.0](https://img.shields.io/badge/License-Apache%202.0-2E7D56)](LICENSE)
+[![Erdős Problem #687](https://img.shields.io/badge/Erd%C5%91s%20Problem-%23687-8B4513)](https://www.erdosproblems.com/687) [![Palomar registered v1](https://data.palomar-registry.org/badges/PALOMAR-2026-12-19-000207.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000207) [![DOI 10.5281/zenodo.25373124](https://zenodo.org/badge/DOI/10.5281/zenodo.25373124.svg)](https://doi.org/10.5281/zenodo.25373124) [![Lean 4.35.0-rc2](https://img.shields.io/badge/Lean-4.35.0--rc2-4B6F9C)](https://github.com/leanprover/lean4/releases/tag/v4.35.0-rc2) [![Apache License 2.0](https://img.shields.io/badge/License-Apache%202.0-2E7D56)](LICENSE)
 
 **Hoonseok Yoon** · College of Medicine, The Catholic University of Korea, Seoul, Republic of Korea
 
-Lean proofs of Theorems 1.1 and 1.2 of the [paper, version 1.0](https://doi.org/10.5281/zenodo.25373124). The [challenge](Challenge.lean) can be read on its own. It imports four Mathlib modules. The [solution](Solution.lean) imports the completed proof. Both files use the same definitions and statements.
+[Erdős Problem #687](https://www.erdosproblems.com/687) asks how long an interval can be covered by choosing one residue class for each prime up to x. Theorem 1.1 improves Rahil Banthia’s earlier logarithmic saving for Y(x) to every fixed logarithmic power.
+
+This repository contains Lean proofs of Theorems 1.1 and 1.2 of the [paper, version 1.0](https://doi.org/10.5281/zenodo.25373124). The [challenge](Challenge.lean) can be read on its own. It imports four Mathlib modules. The [solution](Solution.lean) imports the completed proof. Both files use the same definitions and statements.
+
+## Relation to Erdős Problem #687
+
+| Bound for the maximum covered length Y(x) | What Theorem 1.1 gives |
+| --- | --- |
+| $Y(x) = o(x^2)$ | Follows by taking $A=1$. Banthia’s earlier bound already implies this. |
+| $Y(x) \ll_A x^2/(\log x)^A$ | Proved for every fixed real $A>0$. |
+| $Y(x) \ll x^{2-\varepsilon}$ for some fixed $\varepsilon>0$ | Remains open. |
+| $Y(x) \le x^{1+o(1)}$ | The near-linear bound remains open. |
 
 ## What the two results say
 
